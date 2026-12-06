@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const S = 2;                 // supersample factor: render 2x, box-average to 1x
-const W = 1024, H = 1456;    // final page size
+const W = 1024, H = 1024;    // final page size (gate max 1024x1024)
 const RW = W * S, RH = H * S;
 
 // ---------- CRC32 + PNG ----------
@@ -385,29 +385,29 @@ const SCENES = [
     const booths = [[196, 120, 66], [232, 84, 44], [70, 152, 96]];
     booths.forEach(([c], i) => {
       const bx = x + 14 + i * 52;
-      rect(bx, y + 18, bx + 42, y + 62, [255, 255, 255]);
-      poly([[bx - 3, y + 18], [bx + 21, y + 6], [bx + 45, y + 18]], c);
-      rect(bx + 16, y + 40, bx + 26, y + 62, [60, 60, 60]); });
-    disc(x + 200, y + 16, 7, [240, 210, 90]); // sun
+      rect(bx, y + 8, bx + 42, y + 28, [255, 255, 255]);
+      poly([[bx - 3, y + 8], [bx + 21, y + 2], [bx + 45, y + 8]], c);
+      rect(bx + 16, y + 18, bx + 26, y + 28, [60, 60, 60]); });
+    disc(x + 200, y + 10, 7, [240, 210, 90]); // sun
     const gy = y + h * 0.62; // ground line — figures/drums stand on it, never float
-    fig(x + 96, gy, 26, [196, 60, 60]); fig(x + 130, gy, 24, [40, 90, 160]);
-    fig(x + 168, gy, 26, [30, 120, 70]);
+    fig(x + 96, gy, 18, [196, 60, 60]); fig(x + 130, gy, 18, [40, 90, 160]);
+    fig(x + 168, gy, 18, [30, 120, 70]);
     // marble drums
     for (let i = 0; i < 3; i++) { const dx = x + 218 + i * 26;
-      rect(dx, gy - 22, dx + 18, gy, [150, 150, 150]);
-      disc(dx + 9, gy - 22, 9, [90, 90, 90]); disc(dx + 9, gy - 22, 5, [240, 240, 240]); }
-    barchart(x + 4, y + h - 32, w - 8, 30, [['BAR', 49.04, RED], ['DAR', 29.81, NAVY], ['BEN', 15.06, GREEN]]);
+      rect(dx, gy - 16, dx + 18, gy, [150, 150, 150]);
+      disc(dx + 9, gy - 16, 9, [90, 90, 90]); disc(dx + 9, gy - 16, 5, [240, 240, 240]); }
+    barchart(x + 4, y + h - 24, w - 8, 24, [['BAR', 49.04, RED], ['DAR', 29.81, NAVY], ['BEN', 15.06, GREEN]]);
   },
   // 2 Lebanon: Beirut street protest at dusk
   (x, y, w, h) => {
     sky2(x, y, w, h, [52, 52, 88], 0); rect(x, y + h * 0.66, x + w, y + h, [60, 58, 64]);
-    rect(x + 8, y + 8, x + 52, y + 52, [38, 38, 58]); win(x + 8, y + 8, 44, 44, 3, 4, [240, 200, 90]);
-    rect(x + 120, y + 2, x + 168, y + 52, [44, 44, 66]); win(x + 120, y + 2, 48, 50, 3, 5, [240, 200, 90]);
-    rect(x + 60, y + 22, x + 112, y + 52, [34, 34, 50]); win(x + 60, y + 22, 52, 30, 4, 3, [220, 180, 80]);
+    rect(x + 8, y + 8, x + 52, y + 48, [38, 38, 58]); win(x + 8, y + 8, 44, 40, 3, 4, [240, 200, 90]);
+    rect(x + 120, y + 2, x + 168, y + 48, [44, 44, 66]); win(x + 120, y + 2, 48, 46, 3, 5, [240, 200, 90]);
+    rect(x + 60, y + 22, x + 112, y + 48, [34, 34, 50]); win(x + 60, y + 22, 52, 26, 4, 3, [220, 180, 80]);
     disc(x + 178, y + 12, 6, [240, 220, 180]);
     // mid-ground silhouettes fill the taller sky
-    rect(x + 176, y + 40, x + 208, y + h * 0.66, [30, 30, 42]); win(x + 176, y + 40, 32, 30, 2, 3, [200, 170, 80]);
-    rect(x + 84, y + 56, x + 116, y + h * 0.66, [26, 26, 38]); win(x + 84, y + 56, 32, 30, 2, 3, [180, 150, 70]);
+    rect(x + 176, y + 34, x + 208, y + 48, [30, 30, 42]); win(x + 176, y + 34, 32, 14, 2, 2, [200, 170, 80]);
+    rect(x + 84, y + 40, x + 116, y + 48, [26, 26, 38]); win(x + 84, y + 40, 32, 8, 2, 1, [180, 150, 70]);
     for (let i = 0; i < 6; i++) fig(x + 22 + i * 26, y + h - 4, 24, [[200, 60, 60], [40, 90, 160], [230, 200, 60]][i % 3]);
     rect(x + 60, y + h - 34, x + 64, y + h - 12, [150, 150, 150]); // placard pole
     rect(x + 52, y + h - 40, x + 76, y + h - 32, [255, 255, 255]);
@@ -426,20 +426,20 @@ const SCENES = [
     const fl = [[200, 60, 60], [240, 200, 60], [40, 110, 60], [40, 90, 160], [240, 140, 40]];
     for (let i = 0; i < 5; i++) poly([[x + 14 + i * 16, y + 6], [x + 26 + i * 16, y + 6], [x + 20 + i * 16, y + 16]], fl[i]);
     seg(x + 10, y + 4, x + 96, y + 4, 1, [80, 80, 80]);
-    fig(x + 120, y + h - 54, 20, [40, 90, 160]); fig(x + 262, y + h - 54, 20, [200, 60, 60]);
+    fig(x + 120, y + h - 54, 12, [40, 90, 160]); fig(x + 262, y + h - 54, 12, [200, 60, 60]);
     seatChart(x + 4, y + h - 52, w - 8, 50, [['CONG', 50, [40, 90, 160]], ['IND', 23, [130, 130, 130]], ['BJP', 20, [230, 140, 40]], ['NC', 4, [30, 120, 70]]]);
   },
   // 4 Reko Diq: desert mine, helicopter, armoured vehicle
   (x, y, w, h) => {
     sky2(x, y, w, h, [232, 196, 140], 0); rect(x, y + h * 0.6, x + w, y + h, [210, 170, 120]);
     poly([[x + 10, y + h * 0.6], [x + 46, y + 6], [x + 82, y + h * 0.6]], [120, 100, 80]);
-    rect(x + 96, y + 14, x + 150, y + h * 0.6, [90, 80, 70]); win(x + 96, y + 14, 54, 30, 4, 2, [240, 210, 120]);
+    rect(x + 96, y + 14, x + 150, y + h * 0.6, [90, 80, 70]); win(x + 96, y + 14, 54, 16, 4, 2, [240, 210, 120]);
     seg(x + 40, y + 8, x + 52, y + h * 0.6, 3, [70, 60, 50]); seg(x + 52, y + 8, x + 40, y + h * 0.6, 3, [70, 60, 50]);
     // helicopter
     disc(x + 158, y + 18, 7, [40, 90, 60]); rect(x + 150, y + 14, x + 172, y + 24, [40, 90, 60]);
     seg(x + 138, y + 12, x + 182, y + 12, 2, [40, 40, 40]); seg(x + 172, y + 18, x + 188, y + 14, 2, [40, 40, 40]);
     disc(x + 158, y + 26, 3, [255, 255, 200]); // searchlight
-    poly([[x + 152, y + 28], [x + 164, y + 28], [x + 176, y + 52], [x + 140, y + 52]], [255, 250, 190]);
+    poly([[x + 152, y + 28], [x + 164, y + 28], [x + 176, y + h], [x + 140, y + h]], [255, 250, 190]);
     // armoured vehicle
     rect(x + 20, y + h - 22, x + 62, y + h - 8, [60, 90, 50]);
     disc(x + 30, y + h - 8, 4, [30, 30, 30]); disc(x + 52, y + h - 8, 4, [30, 30, 30]);
@@ -468,11 +468,11 @@ const SCENES = [
     // dark half
     rect(x + 6, y + 18, x + 96, y + h, [28, 30, 44]);
     rect(x + 20, y + 30, x + 44, y + h, [24, 26, 40]); rect(x + 52, y + 12, x + 76, y + h, [24, 26, 40]);
-    win(x + 20, y + 30, 24, 30, 2, 3, [60, 60, 80]); win(x + 52, y + 12, 24, 40, 2, 4, [60, 60, 80]);
+    win(x + 20, y + 30, 24, 20, 2, 3, [60, 60, 80]); win(x + 52, y + 12, 24, 34, 2, 4, [60, 60, 80]);
     // lit half
     rect(x + 104, y + 26, x + 196, y + h, [40, 42, 60]);
     rect(x + 112, y + 38, x + 140, y + h, [44, 46, 66]); rect(x + 150, y + 16, x + 178, y + h, [44, 46, 66]);
-    win(x + 112, y + 38, 28, 30, 2, 3, [250, 210, 90]); win(x + 150, y + 16, 28, 40, 2, 4, [250, 210, 90]);
+    win(x + 112, y + 38, 28, 12, 2, 2, [250, 210, 90]); win(x + 150, y + 16, 28, 30, 2, 4, [250, 210, 90]);
     // cooling towers
     poly([[x + 96, y + h - 26], [x + 102, y + h - 26], [x + 106, y + h - 4], [x + 92, y + h - 4]], [120, 120, 120]);
     disc(x + 106, y + h - 30, 7, [170, 170, 170]); disc(x + 118, y + h - 34, 6, [150, 150, 150]);
@@ -484,14 +484,14 @@ const SCENES = [
     rect(x + 10, y + 14, x + 90, y + h * 0.6, [240, 240, 235]);
     poly([[x + 6, y + 14], [x + 50, y + 2], [x + 94, y + 14]], [200, 60, 60]);
     for (let i = 0; i < 4; i++) rect(x + 18 + i * 18, y + 20, x + 26 + i * 18, y + h * 0.6, [200, 200, 190]);
-    disc(x + 160, y + 22, 16, [255, 255, 255]); disc(x + 160, y + 22, 13, NAVY);
-    seg(x + 160, y + 22, x + 160, y + 12, 2, [255, 255, 255]); seg(x + 160, y + 22, x + 168, y + 22, 2, [255, 255, 255]);
-    drawStr('9 PM', x + 146, y + 46, 9, F_SANSB, INK);
-    seg(x + 100, y + h - 16, x + 130, y + h - 34, 3, [18, 140, 70]);
-    seg(x + 130, y + h - 34, x + 160, y + h - 26, 3, [18, 140, 70]);
-    seg(x + 160, y + h - 26, x + 190, y + h - 44, 3, [18, 140, 70]);
-    poly([[x + 190, y + h - 44], [x + 182, y + h - 40], [x + 192, y + h - 36]], [18, 140, 70]);
-    drawStr('$', x + 104, y + h - 8, 12, F_SANSB, GREEN);
+    disc(x + 160, y + 18, 12, [255, 255, 255]); disc(x + 160, y + 18, 9, NAVY);
+    seg(x + 160, y + 18, x + 160, y + 10, 2, [255, 255, 255]); seg(x + 160, y + 18, x + 166, y + 18, 2, [255, 255, 255]);
+    drawStr('9 PM', x + 150, y + 46, 9, F_SANSB, INK);
+    seg(x + 100, y + 44, x + 128, y + 32, 3, [18, 140, 70]);
+    seg(x + 128, y + 32, x + 156, y + 36, 3, [18, 140, 70]);
+    seg(x + 156, y + 36, x + 184, y + 20, 3, [18, 140, 70]);
+    poly([[x + 184, y + 20], [x + 176, y + 22], [x + 184, y + 28]], [18, 140, 70]);
+    drawStr('$', x + 96, y + 14, 13, F_SANSB, GREEN);
   },
   // 8 Australia heat: sun + thermometer + fire
   (x, y, w, h) => {
@@ -500,9 +500,9 @@ const SCENES = [
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4;
       seg(x + 168 + Math.cos(a) * 20, y + 18 + Math.sin(a) * 20, x + 168 + Math.cos(a) * 28, y + 18 + Math.sin(a) * 28, 2, [250, 140, 30]); }
     // thermometer
-    rect(x + 16, y + 12, x + 26, y + 52, [255, 255, 255]);
-    rect(x + 19, y + 22, x + 23, y + 50, [220, 40, 40]); disc(x + 21, y + 54, 7, [220, 40, 40]);
-    drawStr('47', x + 30, y + 30, 12, F_SANSB, RED);
+    rect(x + 16, y + 8, x + 26, y + 36, [255, 255, 255]);
+    rect(x + 19, y + 16, x + 23, y + 34, [220, 40, 40]); disc(x + 21, y + 38, 6, [220, 40, 40]);
+    drawStr('47', x + 30, y + 24, 11, F_SANSB, RED);
     seg(x + 60, y + h - 4, x + 90, y + h - 14, 1.5, [150, 110, 60]);
     seg(x + 90, y + h - 14, x + 120, y + h - 4, 1.5, [150, 110, 60]);
     tree(x + 130, y + h - 4, 22, [140, 110, 40]);
@@ -542,8 +542,8 @@ const SCENES = [
     rect(x, y + h * 0.28, x + w, y + h * 0.44, [80, 80, 100]);
     for (let i = 0; i < 12; i++) disc(x + 10 + i * 16, y + h * 0.36, 3, [40, 90, 180]);
     rect(x, y + h * 0.44, x + w, y + h, [70, 155, 75]);
-    rect(x + 10, y + 6, x + 78, y + 24, [20, 20, 30]);
-    drawStr('EVE 2-2 FUL', x + 14, y + 18, 9, F_SANSB, [255, 255, 255]);
+    rect(x + 30, y + 6, x + 98, y + 24, [20, 20, 30]);
+    drawStr('EVE 2-2 FUL', x + 34, y + 18, 9, F_SANSB, [255, 255, 255]);
     disc(x + w / 2, y + h * 0.6, 16, [255, 255, 255]); // centre circle
     disc(x + w / 2, y + h * 0.6, 14, [70, 155, 75]);
     fig(x + 50, y + h - 6, 24, [40, 90, 200]); fig(x + 100, y + h - 6, 24, [200, 40, 40]);
@@ -554,12 +554,12 @@ const SCENES = [
   (x, y, w, h) => {
     sky2(x, y, w, h, [150, 195, 225], 0);
     rect(x, y + h * 0.6, x + w, y + h, [200, 190, 160]);
-    rect(x + 10, y + 20, x + 34, y + h * 0.6, [120, 130, 150]);
-    poly([[x + 44, y + h * 0.6], [x + 56, y + 4], [x + 68, y + h * 0.6]], [100, 120, 150]);
-    rect(x + 80, y + 30, x + 104, y + h * 0.6, [140, 140, 160]); win(x + 80, y + 30, 24, 30, 2, 3, [240, 220, 140]);
-    rect(x + 118, y + 10, x + 140, y + h * 0.6, [110, 125, 150]);
+    rect(x + 10, y + 20, x + 34, y + 30, [120, 130, 150]);
+    poly([[x + 44, y + 30], [x + 56, y + 4], [x + 68, y + 30]], [100, 120, 150]);
+    rect(x + 80, y + 18, x + 104, y + 30, [140, 140, 160]); win(x + 80, y + 18, 24, 12, 2, 2, [240, 220, 140]);
+    rect(x + 118, y + 10, x + 140, y + 30, [110, 125, 150]);
     disc(x + 129, y + 8, 6, [240, 200, 80]);
-    rect(x + 152, y + 26, x + 190, y + h * 0.6, [130, 135, 155]); win(x + 152, y + 26, 38, 34, 3, 3, [240, 220, 140]);
+    rect(x + 152, y + 16, x + 190, y + 30, [130, 135, 155]); win(x + 152, y + 16, 38, 14, 3, 2, [240, 220, 140]);
     const fl = [[200, 60, 60], [40, 110, 60], [240, 200, 60], [40, 90, 160]];
     for (let i = 0; i < 4; i++) poly([[x + 16 + i * 14, y + h - 34], [x + 28 + i * 14, y + h - 34], [x + 22 + i * 14, y + h - 24]], fl[i]);
     for (let i = 0; i < 5; i++) fig(x + 30 + i * 34, y + h - 4, 24, [[255, 255, 255], [40, 60, 90], [200, 60, 60], [60, 60, 60], [255, 255, 255]][i]);
@@ -568,12 +568,12 @@ const SCENES = [
   (x, y, w, h) => {
     sky2(x, y, w, h, [22, 26, 52], 0);
     for (let i = 0; i < 10; i++) disc(x + (i * 41) % 200 + 4, y + 6 + (i * 11) % 18, 1, [255, 255, 255]);
-    rect(x + 30, y + 26, x + 58, y + h, [60, 64, 90]); win(x + 30, y + 26, 28, 40, 2, 4, [250, 210, 90]);
-    rect(x + 66, y + 40, x + 88, y + h, [52, 56, 80]); win(x + 66, y + 40, 22, 30, 2, 3, [250, 210, 90]);
+    rect(x + 30, y + 26, x + 58, y + h, [60, 64, 90]); win(x + 30, y + 26, 28, 20, 2, 3, [250, 210, 90]);
+    rect(x + 66, y + 40, x + 88, y + h, [52, 56, 80]); win(x + 66, y + 40, 22, 10, 2, 2, [250, 210, 90]);
     // Al Faisaliah globe tower
-    rect(x + 130, y + 30, x + 150, y + h, [70, 74, 100]); win(x + 130, y + 30, 20, 36, 2, 3, [250, 210, 90]);
+    rect(x + 130, y + 30, x + 150, y + h, [70, 74, 100]); win(x + 130, y + 30, 20, 18, 2, 2, [250, 210, 90]);
     disc(x + 140, y + 24, 10, [200, 200, 220]); disc(x + 140, y + 24, 7, [120, 130, 160]);
-    rect(x + 160, y + 48, x + 190, y + h, [56, 60, 84]); win(x + 160, y + 48, 30, 26, 2, 3, [250, 210, 90]);
+    rect(x + 160, y + 42, x + 190, y + h, [56, 60, 84]); win(x + 160, y + 42, 30, 8, 2, 1, [250, 210, 90]);
     seg(x + 170, y + 10, x + 150, y + 34, 2.5, [255, 255, 255]); // interceptor trail
     disc(x + 172, y + 8, 5, [255, 200, 60]); disc(x + 172, y + 8, 9, [250, 120, 40]);
     disc(x + 100, y + 20, 4, [255, 180, 60]);
@@ -595,13 +595,13 @@ const CONTINENTS = [
   [[84,21],[88,21.5],[92,22],[95,22.5],[93,23.5],[88,23],[84,22.5]], // SE Asia islands
 ];
 const PINS = [
-  { n: 1, lon: -16.6, lat: 13.4, dx: 0, dy: 0 }, { n: 2, lon: 35.5, lat: 33.9, dx: 4, dy: -8 },
-  { n: 3, lon: 77.6, lat: 34.15, dx: 6, dy: 0 }, { n: 4, lon: 62.0, lat: 29.0, dx: 8, dy: 4 },
-  { n: 5, lon: 54.4, lat: 24.5, dx: 10, dy: -6 }, { n: 6, lon: 30.5, lat: 50.45, dx: 0, dy: -6 },
+  { n: 1, lon: -16.6, lat: 13.4, dx: 0, dy: 0 }, { n: 2, lon: 35.5, lat: 33.9, dx: 4, dy: -14 },
+  { n: 3, lon: 77.6, lat: 34.15, dx: 6, dy: 0 }, { n: 4, lon: 62.0, lat: 29.0, dx: 14, dy: 10 },
+  { n: 5, lon: 54.4, lat: 24.5, dx: 10, dy: -6 }, { n: 6, lon: 30.5, lat: 50.45, dx: 0, dy: -12 },
   { n: 7, lon: -74.0, lat: 40.7, dx: 0, dy: 0 }, { n: 8, lon: 138.0, lat: -29.6, dx: -8, dy: -6 },
   { n: 9, lon: 145.0, lat: -37.8, dx: 6, dy: 8 }, { n: 10, lon: -1.6, lat: 55.0, dx: -10, dy: -4 },
-  { n: 11, lon: -3.0, lat: 53.4, dx: 10, dy: 6 }, { n: 12, lon: 51.5, lat: 25.3, dx: -12, dy: 10 },
-  { n: 13, lon: 46.7, lat: 24.6, dx: -10, dy: -12 },
+  { n: 11, lon: -3.0, lat: 53.4, dx: 10, dy: 6 }, { n: 12, lon: 51.5, lat: 25.3, dx: 4, dy: 16 },
+  { n: 13, lon: 46.7, lat: 24.6, dx: -10, dy: 6 },
 ];
 function drawMap(mx, my, mw, mh) {
   rect(mx, my, mx + mw, my + mh, OCEAN);
@@ -619,96 +619,93 @@ function drawMap(mx, my, mw, mh) {
 
 // ---------- Card layouts ----------
 function leadCard(x, y, w, L) {
-  const sh = 140;
-  rect(x, y, x + w, y + 308, [255, 255, 255]);
-  rect(x, y, x + w, y + 308, LINE); // border (drawn as outline via 4 thin rects below)
-  rect(x, y, x + w, y + 1, LINE); rect(x, y + 307, x + w, y + 308, LINE);
-  rect(x, y, x + 1, y + 308, LINE); rect(x + w - 1, y, x + w, y + 308, LINE);
+  const sh = 72;
+  rect(x, y, x + w, y + 222, [255, 255, 255]);
+  rect(x, y, x + w, y + 222, LINE); // border (drawn as outline via 4 thin rects below)
+  rect(x, y, x + w, y + 1, LINE); rect(x, y + 221, x + w, y + 222, LINE);
+  rect(x, y, x + 1, y + 222, LINE); rect(x + w - 1, y, x + w, y + 222, LINE);
   SCENES[L.n - 1](x + 1, y + 1, w - 2, sh);
   numDisc(x + 15, y + 15, L.n);
   chip(x + w - 2, y + 2, L.chip, L.chipBg);
-  kicker(x + 10, y + sh + 18, L.kick);
-  headline(x + 10, y + sh + 40, w - 20, L.head, 21);
-  body(x + 10, y + sh + 92, w - 20, L.body, 13, true);
-  whyLine(x + 10, y + sh + 122, w - 20, L.why);
-  srcRow(x + 10, y + sh + 150, w - 20, L.src, L.badge, L.bcol); }
+  kicker(x + 10, y + 86, L.kick);
+  headline(x + 10, y + 111, w - 20, L.head, 24);
+  body(x + 10, y + 155, w - 20, L.body, 12, true);
+  whyLine(x + 10, y + 186, w - 20, L.why);
+  srcRow(x + 10, y + 214, w - 20, L.src, L.badge, L.bcol); }
 function medCard(x, y, w, C) {
-  const sh = 80;
-  rect(x, y, x + w, y + 204, [255, 255, 255]);
-  rect(x, y, x + w, y + 1, LINE); rect(x, y + 203, x + w, y + 204, LINE);
-  rect(x, y, x + 1, y + 204, LINE); rect(x + w - 1, y, x + w, y + 204, LINE);
+  const sh = 50;
+  rect(x, y, x + w, y + 149, [255, 255, 255]);
+  rect(x, y, x + w, y + 1, LINE); rect(x, y + 148, x + w, y + 149, LINE);
+  rect(x, y, x + 1, y + 149, LINE); rect(x + w - 1, y, x + w, y + 149, LINE);
   SCENES[C.n - 1](x + 1, y + 1, w - 2, sh);
   numDisc(x + 13, y + 13, C.n);
   chip(x + w - 2, y + 2, C.chip, C.chipBg);
-  kicker(x + 8, y + sh + 14, C.kick);
-  headline(x + 8, y + sh + 32, w - 16, C.head, 16);
-  body(x + 8, y + sh + 68, w - 16, C.body, 11.5, false);
-  srcRow(x + 8, y + sh + 106, w - 16, C.src, C.badge, C.bcol); }
+  kicker(x + 8, y + 63, C.kick);
+  headline(x + 8, y + 81, w - 16, C.head, 14.5);
+  body(x + 8, y + 113, w - 16, C.body, 10, false);
+  srcRow(x + 8, y + 141, w - 16, C.src, C.badge, C.bcol); }
 function brief(x, y, w, b) {
   const pre = b.n + '. ' + b.t;
-  drawStr(pre, x, y, 10.5, F_SANSB, RED);
+  drawStr(pre, x, y, 10, F_SANSB, RED);
   const sw = textW('(' + b.s + ')', 9, F_SANSB);
   drawStr('(' + b.s + ')', x + w - sw, y, 9, F_SANSB, GRAY);
-  const lines = wrap(b.b, w, 10.5, F_SANSB).slice(0, 2);
-  lines.forEach((ln, i) => drawStr(ln, x, y + 14 + i * 13, 10.5, F_SANSB, INK));
-  return 14 + lines.length * 13 + 8; }
+  const lines = wrap(b.b, w, 9.5, F_SANSB).slice(0, 2);
+  lines.forEach((ln, i) => drawStr(ln, x, y + 12 + i * 11.5, 9.5, F_SANSB, INK));
+  return 12 + lines.length * 11.5 + 5; }
 
 // ---------- Page assembly ----------
 function build() {
   // top strip
-  rect(0, 0, W, 24, NAVY);
-  drawStr('THE WORLD IN ONE DAY', 14, 16.5, 11, F_SANSB, [255, 255, 255]);
+  rect(0, 0, W, 18, NAVY);
+  drawStr('THE WORLD IN ONE DAY', 14, 13.5, 11, F_SANSB, [255, 255, 255]);
   const rs = '26 SOURCED STORIES \u00B7 13 DRAWN SCENES \u00B7 13 IN BRIEF \u00B7 ALL TIMES UTC';
-  drawStr(rs, W - 14 - textW(rs, 11, F_SANSB), 16.5, 11, F_SANSB, [255, 220, 120]);
+  drawStr(rs, W - 14 - textW(rs, 11, F_SANSB), 13.5, 11, F_SANSB, [255, 220, 120]);
   // masthead
-  drawStr('Sunday 6 December 2026', 14, 100, 74, F_SERIF, NAVY);
+  drawStr('Sunday 6 December 2026', 14, 90, 68, F_SERIF, NAVY);
   const sub = 'Barrow leads the Gambia count \u00B7 Lebanon protests enter day six \u00B7 Congress sweeps Ladakh';
-  drawStr(sub, 14, 124, 17, F_SERIFI, RED);
-  hline(14, W - 14, 134, 1.5, RED);
+  drawStr(sub, 14, 110, 14, F_SERIFI, RED);
+  hline(14, W - 14, 120, 1.5, RED);
   // numbers strip
   const cw = (W - 28) / 6;
   NUMBERS.forEach(([num, lab], i) => {
     const cx = 14 + i * cw;
-    if (i) vline(cx, 142, 206, 1, LINE);
-    drawStr(num, cx + 10, 178, 30, F_SERIF, NAVY);
-    drawStr(lab, cx + 10, 198, 10, F_SANSB, GRAY); });
-  hline(14, W - 14, 210, 1, LINE);
+    if (i) vline(cx, 126, 160, 1, LINE);
+    drawStr(num, cx + 10, 144, 22, F_SERIF, NAVY);
+    drawStr(lab, cx + 10, 159, 9, F_SANSB, GRAY); });
+  hline(14, W - 14, 166, 1, LINE);
   // leads
   const lw = 326, lg = 9;
-  LEADS.forEach((L, i) => leadCard(14 + i * (lw + lg), 218, lw, L));
+  LEADS.forEach((L, i) => leadCard(14 + i * (lw + lg), 172, lw, L));
   // medium rows
   const mw = 194, mg = 7.5;
   CARDS.forEach((C, i) => {
     const row = Math.floor(i / 5), col = i % 5;
-    medCard(14 + col * (mw + mg), 534 + row * 212, mw, C); });
+    medCard(14 + col * (mw + mg), 400 + row * 155, mw, C); });
   // map + also on header band
-  rect(14, 958, W - 14, 982, NAVY);
-  drawStr('THE DAY ON THE MAP', 22, 974, 12, F_SANSB, [255, 255, 255]);
-  drawStr('PINS 1\u201313', 220, 974, 10, F_SANSB, [255, 220, 120]);
-  drawStr('ALSO ON SUNDAY 6 DECEMBER', 486, 974, 12, F_SANSB, [255, 255, 255]);
-  drawStr('13 MORE STORIES \u00B7 ALL SOURCED', W - 22 - textW('13 MORE STORIES \u00B7 ALL SOURCED', 10, F_SANSB), 974, 10, F_SANSB, [255, 220, 120]);
+  rect(14, 710, W - 14, 728, NAVY);
+  drawStr('THE DAY ON THE MAP', 22, 723, 12, F_SANSB, [255, 255, 255]);
+  drawStr('PINS 1\u201313', 220, 723, 10, F_SANSB, [255, 220, 120]);
+  drawStr('ALSO ON SUNDAY 6 DECEMBER', 486, 723, 12, F_SANSB, [255, 255, 255]);
+  drawStr('13 MORE STORIES \u00B7 ALL SOURCED', W - 22 - textW('13 MORE STORIES \u00B7 ALL SOURCED', 10, F_SANSB), 723, 10, F_SANSB, [255, 220, 120]);
   // map
-  drawMap(14, 990, 456, 276);
-  drawStr('Pins show where the day happened; leaders point to the true spot.', 14, 1280, 9, F_SANSB, GRAY);
+  drawMap(14, 734, 456, 222);
   // also on, two columns
   const bw = 258, bx0 = 480, bx1 = 752;
-  let y0 = 990, y1 = 990;
+  let y0 = 734, y1 = 734;
   BRIEFS.forEach((b, i) => {
-    if (i < 7) { y0 += brief(bx0, y0, bw, b) + 6; } else { y1 += brief(bx1, y1, bw, b) + 6; } });
+    if (i < 7) { y0 += brief(bx0, y0, bw, b); } else { y1 += brief(bx1, y1, bw, b); } });
   // excluded
-  const ey = 1302;
-  rect(14, ey, W - 14, ey + 62, [255, 255, 255]);
-  rect(14, ey, W - 14, ey + 1, RED); rect(14, ey + 61, W - 14, ey + 62, RED);
-  rect(14, ey, 15, ey + 62, RED); rect(W - 15, ey, W - 14, ey + 62, RED);
-  drawStr('EXCLUDED \u00B7 NOT 6 DEC', 22, ey + 16, 10.5, F_SANSB, RED);
-  const ex = wrap(EXCLUDED, W - 28 - 16, 11, F_SANSB).slice(0, 2);
-  ex.forEach((ln, i) => drawStr(ln, 22, ey + 32 + i * 14, 11, F_SANSB, INK));
+  const ey = 962;
+  rect(14, ey, W - 14, ey + 40, [255, 255, 255]);
+  rect(14, ey, W - 14, ey + 1, RED); rect(14, ey + 39, W - 14, ey + 40, RED);
+  rect(14, ey, 15, ey + 40, RED); rect(W - 15, ey, W - 14, ey + 40, RED);
+  drawStr('EXCLUDED \u00B7 NOT 6 DEC', 22, ey + 13, 10.5, F_SANSB, RED);
+  const ex = wrap(EXCLUDED, W - 28 - 16, 10, F_SANSB).slice(0, 2);
+  ex.forEach((ln, i) => drawStr(ln, 22, ey + 25 + i * 11, 10, F_SANSB, INK));
   // footer
-  drawStr('All 26 stories: Sunday 6 December 2026.', 14, 1394, 11, F_SANSB, INK);
+  drawStr('All 26 stories: Sunday 6 December 2026.', 14, 1016, 11, F_SANSB, INK);
   const lg2 = 'CONFIRMED 2+ outlets \u00B7 OFFICIAL agency \u00B7 REPORTED tally \u00B7 CLAIM unverified';
-  drawStr(lg2, W - 14 - textW(lg2, 10, F_SANSB), 1394, 10, F_SANSB, GRAY);
-  hline(14, W - 14, 1402, 1, LINE);
-  drawStr('Rendered from verified 6 December 2026 reporting. Times UTC unless noted.', 14, 1420, 9, F_SANSB, GRAY);
+  drawStr(lg2, W - 14 - textW(lg2, 10, F_SANSB), 1016, 10, F_SANSB, GRAY);
 }
 
 // ---------- Downsample + write ----------
