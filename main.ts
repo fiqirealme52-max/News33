@@ -389,14 +389,15 @@ const SCENES = [
       poly([[bx - 3, y + 8], [bx + 21, y + 2], [bx + 45, y + 8]], c);
       rect(bx + 16, y + 18, bx + 26, y + 28, [60, 60, 60]); });
     disc(x + 200, y + 10, 7, [240, 210, 90]); // sun
-    const gy = y + h * 0.62; // ground line — figures/drums stand on it, never float
+    const gy = y + h - 30; // ground line sits just above the taller chart
     fig(x + 96, gy, 18, [196, 60, 60]); fig(x + 130, gy, 18, [40, 90, 160]);
     fig(x + 168, gy, 18, [30, 120, 70]);
-    // marble drums
-    for (let i = 0; i < 3; i++) { const dx = x + 218 + i * 26;
-      rect(dx, gy - 16, dx + 18, gy, [150, 150, 150]);
-      disc(dx + 9, gy - 16, 9, [90, 90, 90]); disc(dx + 9, gy - 16, 5, [240, 240, 240]); }
-    barchart(x + 4, y + h - 24, w - 8, 24, [['BAR', 49.04, RED], ['DAR', 29.81, NAVY], ['BEN', 15.06, GREEN]]);
+    // marble drums (Gambia votes with marbles) — visible body + opening
+    for (let i = 0; i < 3; i++) { const dx = x + 216 + i * 26;
+      rect(dx, gy - 20, dx + 20, gy, [150, 150, 150]);
+      rect(dx + 2, gy - 20, dx + 18, gy - 14, [120, 120, 120]);
+      disc(dx + 10, gy - 20, 7, [90, 90, 90]); disc(dx + 10, gy - 20, 4, [240, 240, 240]); }
+    barchart(x + 4, y + h - 30, w - 8, 30, [['BAR', 49.04, RED], ['DAR', 29.81, NAVY], ['BEN', 15.06, GREEN]]);
   },
   // 2 Lebanon: Beirut street protest at dusk
   (x, y, w, h) => {
@@ -412,102 +413,95 @@ const SCENES = [
     rect(x + 60, y + h - 34, x + 64, y + h - 12, [150, 150, 150]); // placard pole
     rect(x + 52, y + h - 40, x + 76, y + h - 32, [255, 255, 255]);
     disc(x + 150, y + h - 18, 7, [240, 120, 30]); disc(x + 150, y + h - 22, 4, [250, 200, 60]); // fire
-    disc(x + 138, y + h - 30, 9, [140, 140, 140]); disc(x + 162, y + h - 32, 8, [160, 160, 160]);
+    disc(x + 146, y + h - 26, 5, [140, 140, 140]); disc(x + 155, y + h - 29, 4, [160, 160, 160]); // thin smoke wisp above the fire
     seg(x, y + h - 2, x + w, y + h - 2, 2, [220, 220, 120]);
   },
-  // 3 Ladakh: Himalaya + seat chart (CONG 50, IND 23, BJP 20, NC 4 — 97 of 100 declared)
+  // 3 Ladakh: steep Himalaya + seat chart (CONG 50, IND 23, BJP 20, NC 4 — 97 of 100 declared)
   (x, y, w, h) => {
     sky2(x, y, w, h, [150, 200, 235], 0);
-    poly([[x, y + h - 54], [x + 70, y + 14], [x + 140, y + h - 54]], [120, 140, 170]);
-    poly([[x + 110, y + h - 54], [x + 220, y + 6], [x + w, y + h - 54]], [140, 155, 185]);
-    poly([[x + 70, y + 14], [x + 58, y + 28], [x + 82, y + 28]], [255, 255, 255]);
-    poly([[x + 220, y + 6], [x + 206, y + 22], [x + 234, y + 22]], [255, 255, 255]);
-    disc(x + 150, y + 20, 7, [240, 210, 90]); // sun, in the sky between the peaks (clear of the chip)
-    const fl = [[200, 60, 60], [240, 200, 60], [40, 110, 60], [40, 90, 160], [240, 140, 40]];
-    for (let i = 0; i < 5; i++) poly([[x + 14 + i * 16, y + 6], [x + 26 + i * 16, y + 6], [x + 20 + i * 16, y + 16]], fl[i]);
-    seg(x + 10, y + 4, x + 96, y + 4, 1, [80, 80, 80]);
-    fig(x + 120, y + h - 54, 12, [40, 90, 160]); fig(x + 262, y + h - 54, 12, [200, 60, 60]);
-    seatChart(x + 4, y + h - 52, w - 8, 50, [['CONG', 50, [40, 90, 160]], ['IND', 23, [130, 130, 130]], ['BJP', 20, [230, 140, 40]], ['NC', 4, [30, 120, 70]]]);
+    const base = y + h - 54;
+    // two steep narrow peaks (read as mountains even at 18px tall)
+    poly([[x, base], [x + 55, y + 2], [x + 110, base]], [120, 140, 170]);
+    poly([[x + 90, base], [x + 210, y + 6], [x + w, base]], [140, 155, 185]);
+    poly([[x + 55, y + 2], [x + 47, y + 10], [x + 63, y + 10]], [255, 255, 255]);
+    poly([[x + 210, y + 6], [x + 202, y + 13], [x + 218, y + 13]], [255, 255, 255]);
+    disc(x + 20, y + 6, 5, [240, 210, 90]); // sun, clear sky above the left slope
+    fig(x + 120, base, 12, [40, 90, 160]); fig(x + 262, base, 12, [200, 60, 60]);
+    seatChart(x + 4, y + h - 54, w - 8, 54, [['CONG', 50, [40, 90, 160]], ['IND', 23, [130, 130, 130]], ['BJP', 20, [230, 140, 40]], ['NC', 4, [30, 120, 70]]]);
   },
-  // 4 Reko Diq: desert mine, helicopter, armoured vehicle
+  // 4 Reko Diq: desert mine + helicopter (simplified — one building, one chopper, two guards)
   (x, y, w, h) => {
     sky2(x, y, w, h, [232, 196, 140], 0); rect(x, y + h * 0.6, x + w, y + h, [210, 170, 120]);
-    poly([[x + 10, y + h * 0.6], [x + 46, y + 6], [x + 82, y + h * 0.6]], [120, 100, 80]);
-    rect(x + 96, y + 14, x + 150, y + h * 0.6, [90, 80, 70]); win(x + 96, y + 14, 54, 16, 4, 2, [240, 210, 120]);
-    seg(x + 40, y + 8, x + 52, y + h * 0.6, 3, [70, 60, 50]); seg(x + 52, y + 8, x + 40, y + h * 0.6, 3, [70, 60, 50]);
-    // helicopter
-    disc(x + 158, y + 18, 7, [40, 90, 60]); rect(x + 150, y + 14, x + 172, y + 24, [40, 90, 60]);
-    seg(x + 138, y + 12, x + 182, y + 12, 2, [40, 40, 40]); seg(x + 172, y + 18, x + 188, y + 14, 2, [40, 40, 40]);
-    disc(x + 158, y + 26, 3, [255, 255, 200]); // searchlight
-    poly([[x + 152, y + 28], [x + 164, y + 28], [x + 176, y + h], [x + 140, y + h]], [255, 250, 190]);
-    // armoured vehicle
-    rect(x + 20, y + h - 22, x + 62, y + h - 8, [60, 90, 50]);
-    disc(x + 30, y + h - 8, 4, [30, 30, 30]); disc(x + 52, y + h - 8, 4, [30, 30, 30]);
-    fig(x + 92, y + h - 4, 22, [40, 60, 40]); fig(x + 116, y + h - 4, 22, [40, 60, 40]);
-    fig(x + 140, y + h - 4, 22, [120, 60, 40]);
-    disc(x + 180, y + h - 14, 8, [200, 180, 140]); disc(x + 196, y + h - 18, 6, [200, 180, 140]);
+    // mine building, the anchor of the scene
+    rect(x + 80, y + 10, x + 170, y + h * 0.6, [90, 80, 70]);
+    win(x + 80, y + 10, 90, 20, 6, 2, [240, 210, 120]);
+    // helicopter, top-left and clear of the chip
+    disc(x + 40, y + 16, 9, [40, 90, 60]); rect(x + 28, y + 12, x + 54, y + 22, [40, 90, 60]);
+    seg(x + 16, y + 10, x + 64, y + 10, 2, [40, 40, 40]); seg(x + 54, y + 16, x + 70, y + 12, 2, [40, 40, 40]);
+    disc(x + 40, y + 24, 3, [255, 255, 200]); // landing light
+    fig(x + 60, y + h - 4, 22, [40, 60, 40]); fig(x + 150, y + h - 4, 22, [120, 60, 40]);
   },
-  // 5 F1: Yas Marina night race
+  // 5 F1: Yas Marina night race (simplified — two big cars, one stand, one flag below the chip)
   (x, y, w, h) => {
     sky2(x, y, w, h, [30, 30, 70], 0);
     rect(x, y + h * 0.55, x + w, y + h, [50, 50, 60]);
     for (let i = 0; i < 8; i++) rect(x + i * 26, y + h - 14, x + i * 26 + 13, y + h - 10, i % 2 ? [255, 255, 255] : [200, 40, 40]);
-    rect(x + 6, y + 6, x + 80, y + 34, [70, 70, 90]); win(x + 6, y + 6, 74, 28, 8, 2, [240, 220, 120]);
-    disc(x + 180, y + 10, 5, [255, 255, 220]); seg(x + 180, y + 16, x + 180, y + 40, 2, [200, 200, 200]);
-    const car = (cx, cy, c) => { rect(cx - 16, cy - 4, cx + 16, cy + 2, c);
-      rect(cx + 8, cy - 8, cx + 16, cy - 4, c); disc(cx - 10, cy + 3, 4, [20, 20, 20]); disc(cx + 10, cy + 3, 4, [20, 20, 20]); };
-    car(x + 60, y + h - 26, [220, 40, 40]); car(x + 110, y + h - 30, [240, 200, 40]); car(x + 160, y + h - 24, [40, 120, 220]);
-    poly([[x + 190, y + h - 44], [x + 198, y + h - 44], [x + 198, y + h - 24], [x + 190, y + h - 24]], [255, 255, 255]);
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) rect(x + 190 + i * 2, y + h - 44 + j * 10, x + 192 + i * 2, y + h - 34 + j * 10, (i + j) % 2 ? [0, 0, 0] : [255, 255, 255]);
+    rect(x + 6, y + 6, x + 80, y + 34, [70, 70, 90]); win(x + 6, y + 6, 74, 28, 6, 2, [240, 220, 120]);
+    const car = (cx, cy, c) => { rect(cx - 20, cy - 5, cx + 20, cy + 3, c);
+      rect(cx + 10, cy - 10, cx + 20, cy - 5, c); disc(cx - 12, cy + 4, 5, [20, 20, 20]); disc(cx + 12, cy + 4, 5, [20, 20, 20]); };
+    car(x + 55, y + h - 26, [220, 40, 40]); car(x + 125, y + h - 30, [240, 200, 40]);
+    // chequered flag on a pole, below the chip
+    seg(x + 178, y + h - 6, x + 178, y + h - 30, 2, [220, 220, 220]);
+    rect(x + 178, y + h - 30, x + 194, y + h - 18, [255, 255, 255]);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) rect(x + 178 + i * 4, y + h - 30 + j * 6, x + 182 + i * 4, y + h - 24 + j * 6, (i + j) % 2 ? [0, 0, 0] : [255, 255, 255]);
   },
-  // 6 Ukraine: city split dark / lit
+  // 6 Ukraine: city split dark / lit (simplified — one dark block, one lit block, one tower)
   (x, y, w, h) => {
     sky2(x, y, w, h, [18, 22, 48], 0);
-    disc(x + 180, y + 12, 7, [240, 240, 210]);
-    for (let i = 0; i < 12; i++) disc(x + (i * 37) % 200 + 6, y + 6 + (i * 13) % 22, 1, [255, 255, 255]);
-    // dark half
-    rect(x + 6, y + 18, x + 96, y + h, [28, 30, 44]);
-    rect(x + 20, y + 30, x + 44, y + h, [24, 26, 40]); rect(x + 52, y + 12, x + 76, y + h, [24, 26, 40]);
-    win(x + 20, y + 30, 24, 20, 2, 3, [60, 60, 80]); win(x + 52, y + 12, 24, 34, 2, 4, [60, 60, 80]);
-    // lit half
-    rect(x + 104, y + 26, x + 196, y + h, [40, 42, 60]);
-    rect(x + 112, y + 38, x + 140, y + h, [44, 46, 66]); rect(x + 150, y + 16, x + 178, y + h, [44, 46, 66]);
-    win(x + 112, y + 38, 28, 12, 2, 2, [250, 210, 90]); win(x + 150, y + 16, 28, 30, 2, 4, [250, 210, 90]);
-    // cooling towers
-    poly([[x + 96, y + h - 26], [x + 102, y + h - 26], [x + 106, y + h - 4], [x + 92, y + h - 4]], [120, 120, 120]);
-    disc(x + 106, y + h - 30, 7, [170, 170, 170]); disc(x + 118, y + h - 34, 6, [150, 150, 150]);
-    seg(x + 96, y + h - 2, x + 100, y + h - 44, 2, [150, 150, 150]); seg(x + 100, y + h - 44, x + 116, y + h - 40, 2, [150, 150, 150]);
+    disc(x + 22, y + 10, 7, [240, 240, 210]); // moon, top-left clear of the chip
+    for (let i = 0; i < 8; i++) disc(x + (i * 37) % 200 + 6, y + 6 + (i * 13) % 22, 1, [255, 255, 255]);
+    // dark half: one block, dim windows
+    rect(x + 8, y + 16, x + 88, y + h, [45, 48, 70]);
+    rect(x + 20, y + 26, x + 44, y + h, [40, 43, 64]); rect(x + 52, y + 20, x + 76, y + h, [40, 43, 64]);
+    win(x + 20, y + 26, 24, 16, 2, 2, [70, 70, 95]); win(x + 52, y + 20, 24, 26, 2, 3, [70, 70, 95]);
+    // lit half: one block, big bright windows
+    rect(x + 104, y + 20, x + 192, y + h, [55, 58, 85]);
+    rect(x + 116, y + 30, x + 144, y + h, [60, 63, 90]); rect(x + 154, y + 14, x + 182, y + h, [60, 63, 90]);
+    win(x + 116, y + 30, 28, 14, 2, 2, [250, 210, 90]); win(x + 154, y + 14, 28, 28, 2, 3, [250, 210, 90]);
+    // one cooling tower, clear trapezoid with steam
+    poly([[x + 92, y + h], [x + 96, y + h - 22], [x + 108, y + h - 22], [x + 112, y + h]], [120, 120, 120]);
+    disc(x + 102, y + h - 26, 6, [170, 170, 170]); disc(x + 102, y + h - 32, 4, [150, 150, 150]);
   },
-  // 7 US stocks: exchange + rising chart + clock
+  // 7 US stocks: exchange + rising chart + dollar coin (simplified — no clock, no chip collision)
   (x, y, w, h) => {
     sky2(x, y, w, h, [200, 220, 235], 0); rect(x, y + h * 0.6, x + w, y + h, [180, 185, 190]);
     rect(x + 10, y + 14, x + 90, y + h * 0.6, [240, 240, 235]);
     poly([[x + 6, y + 14], [x + 50, y + 2], [x + 94, y + 14]], [200, 60, 60]);
     for (let i = 0; i < 4; i++) rect(x + 18 + i * 18, y + 20, x + 26 + i * 18, y + h * 0.6, [200, 200, 190]);
-    disc(x + 160, y + 18, 12, [255, 255, 255]); disc(x + 160, y + 18, 9, NAVY);
-    seg(x + 160, y + 18, x + 160, y + 10, 2, [255, 255, 255]); seg(x + 160, y + 18, x + 166, y + 18, 2, [255, 255, 255]);
-    drawStr('9 PM', x + 150, y + 46, 9, F_SANSB, INK);
-    seg(x + 100, y + 44, x + 128, y + 32, 3, [18, 140, 70]);
-    seg(x + 128, y + 32, x + 156, y + 36, 3, [18, 140, 70]);
-    seg(x + 156, y + 36, x + 184, y + 20, 3, [18, 140, 70]);
+    // gold dollar coin at the start of the chart (double-pass $ so the stroke reads)
+    disc(x + 104, y + 40, 10, GOLD); disc(x + 104, y + 40, 8, [255, 230, 140]);
+    drawStr('$', x + 100, y + 44, 13, F_SANSB, NAVY, true);
+    seg(x + 105, y + 34, x + 105, y + 47, 2.5, NAVY); // bold vertical stroke so the $ cannot read as S
+    seg(x + 118, y + 44, x + 140, y + 32, 3, [18, 140, 70]);
+    seg(x + 140, y + 32, x + 162, y + 36, 3, [18, 140, 70]);
+    seg(x + 162, y + 36, x + 184, y + 20, 3, [18, 140, 70]);
     poly([[x + 184, y + 20], [x + 176, y + 22], [x + 184, y + 28]], [18, 140, 70]);
-    drawStr('$', x + 96, y + 14, 13, F_SANSB, GREEN);
+    drawStr('9 PM', x + 150, y + 46, 9, F_SANSB, INK);
   },
-  // 8 Australia heat: sun + thermometer + fire
+  // 8 Australia heat: big thermometer, big sun, big fire (simplified)
   (x, y, w, h) => {
     sky2(x, y, w, h, [250, 200, 120], 0); rect(x, y + h * 0.62, x + w, y + h, [220, 170, 100]);
-    disc(x + 168, y + 18, 16, [250, 140, 30]);
+    // sun, centre and clear of the chip
+    disc(x + 100, y + 24, 13, [250, 140, 30]);
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4;
-      seg(x + 168 + Math.cos(a) * 20, y + 18 + Math.sin(a) * 20, x + 168 + Math.cos(a) * 28, y + 18 + Math.sin(a) * 28, 2, [250, 140, 30]); }
-    // thermometer
-    rect(x + 16, y + 8, x + 26, y + 36, [255, 255, 255]);
-    rect(x + 19, y + 16, x + 23, y + 34, [220, 40, 40]); disc(x + 21, y + 38, 6, [220, 40, 40]);
-    drawStr('47', x + 30, y + 24, 11, F_SANSB, RED);
-    seg(x + 60, y + h - 4, x + 90, y + h - 14, 1.5, [150, 110, 60]);
-    seg(x + 90, y + h - 14, x + 120, y + h - 4, 1.5, [150, 110, 60]);
-    tree(x + 130, y + h - 4, 22, [140, 110, 40]);
-    disc(x + 90, y + h - 12, 8, [240, 120, 30]); disc(x + 90, y + h - 18, 5, [250, 200, 60]);
-    disc(x + 78, y + h - 24, 7, [160, 160, 160]); disc(x + 102, y + h - 26, 6, [170, 170, 170]);
+      seg(x + 100 + Math.cos(a) * 17, y + 24 + Math.sin(a) * 17, x + 100 + Math.cos(a) * 22, y + 24 + Math.sin(a) * 22, 2, [250, 140, 30]); }
+    // thermometer, bigger
+    rect(x + 14, y + 6, x + 26, y + 38, [255, 255, 255]);
+    rect(x + 17, y + 14, x + 23, y + 36, [220, 40, 40]); disc(x + 20, y + 40, 7, [220, 40, 40]);
+    drawStr('47', x + 30, y + 26, 12, F_SANSB, RED);
+    // fire, bigger, right side
+    disc(x + 160, y + h - 12, 10, [240, 120, 30]); disc(x + 160, y + h - 20, 6, [250, 200, 60]);
+    disc(x + 148, y + h - 24, 7, [160, 160, 160]);
   },
   // 9 Golf: Kingston Heath fairway
   (x, y, w, h) => {
@@ -515,13 +509,12 @@ const SCENES = [
     rect(x, y + h * 0.42, x + w, y + h, [90, 160, 80]);
     poly([[x, y + h], [x + 70, y + h * 0.42], [x + 140, y + h * 0.42], [x + w, y + h]], [110, 180, 95]);
     disc(x + 30, y + h * 0.55, 14, [220, 200, 150]); // bunker
-    disc(x + 168, y + h * 0.5, 12, [220, 200, 150]);
     seg(x + 150, y + h * 0.42, x + 150, y + h * 0.62, 2, [255, 255, 255]);
     poly([[x + 150, y + h * 0.42], [x + 166, y + h * 0.47], [x + 150, y + h * 0.52]], [220, 40, 40]);
     disc(x + 146, y + h * 0.66, 2.5, [255, 255, 255]);
     fig(x + 60, y + h - 6, 26, [255, 255, 255]);
     seg(x + 66, y + h - 22, x + 82, y + h - 12, 2, [120, 90, 50]); // club
-    tree(x + 16, y + h - 4, 24); tree(x + 190, y + h - 4, 20);
+    tree(x + 16, y + h - 4, 24);
   },
   // 10 Sunderland derby: pitch + goal + players
   (x, y, w, h) => {
@@ -544,8 +537,8 @@ const SCENES = [
     rect(x, y + h * 0.44, x + w, y + h, [70, 155, 75]);
     rect(x + 30, y + 6, x + 98, y + 24, [20, 20, 30]);
     drawStr('EVE 2-2 FUL', x + 34, y + 18, 9, F_SANSB, [255, 255, 255]);
-    disc(x + w / 2, y + h * 0.6, 16, [255, 255, 255]); // centre circle
-    disc(x + w / 2, y + h * 0.6, 14, [70, 155, 75]);
+    disc(x + w / 2, y + h * 0.6, 9, [255, 255, 255]); // centre circle, small ring
+    disc(x + w / 2, y + h * 0.6, 7, [70, 155, 75]);
     fig(x + 50, y + h - 6, 24, [40, 90, 200]); fig(x + 100, y + h - 6, 24, [200, 40, 40]);
     fig(x + 150, y + h - 6, 24, [40, 90, 200]); fig(x + 180, y + h - 6, 24, [200, 40, 40]);
     disc(x + 76, y + h - 8, 3, [255, 255, 255]);
@@ -562,36 +555,40 @@ const SCENES = [
     rect(x + 152, y + 16, x + 190, y + 30, [130, 135, 155]); win(x + 152, y + 16, 38, 14, 3, 2, [240, 220, 140]);
     const fl = [[200, 60, 60], [40, 110, 60], [240, 200, 60], [40, 90, 160]];
     for (let i = 0; i < 4; i++) poly([[x + 16 + i * 14, y + h - 34], [x + 28 + i * 14, y + h - 34], [x + 22 + i * 14, y + h - 24]], fl[i]);
-    for (let i = 0; i < 5; i++) fig(x + 30 + i * 34, y + h - 4, 24, [[255, 255, 255], [40, 60, 90], [200, 60, 60], [60, 60, 60], [255, 255, 255]][i]);
+    for (let i = 0; i < 3; i++) fig(x + 50 + i * 50, y + h - 4, 24, [[255, 255, 255], [40, 60, 90], [200, 60, 60]][i]);
   },
-  // 13 Saudi: Al Faisaliah tower + interceptor
+  // 13 Saudi: Al Faisaliah globe tower + interceptor (simplified — one tower, one missile)
   (x, y, w, h) => {
     sky2(x, y, w, h, [22, 26, 52], 0);
-    for (let i = 0; i < 10; i++) disc(x + (i * 41) % 200 + 4, y + 6 + (i * 11) % 18, 1, [255, 255, 255]);
-    rect(x + 30, y + 26, x + 58, y + h, [60, 64, 90]); win(x + 30, y + 26, 28, 20, 2, 3, [250, 210, 90]);
-    rect(x + 66, y + 40, x + 88, y + h, [52, 56, 80]); win(x + 66, y + 40, 22, 10, 2, 2, [250, 210, 90]);
-    // Al Faisaliah globe tower
-    rect(x + 130, y + 30, x + 150, y + h, [70, 74, 100]); win(x + 130, y + 30, 20, 18, 2, 2, [250, 210, 90]);
-    disc(x + 140, y + 24, 10, [200, 200, 220]); disc(x + 140, y + 24, 7, [120, 130, 160]);
-    rect(x + 160, y + 42, x + 190, y + h, [56, 60, 84]); win(x + 160, y + 42, 30, 8, 2, 1, [250, 210, 90]);
-    seg(x + 170, y + 10, x + 150, y + 34, 2.5, [255, 255, 255]); // interceptor trail
-    disc(x + 172, y + 8, 5, [255, 200, 60]); disc(x + 172, y + 8, 9, [250, 120, 40]);
-    disc(x + 100, y + 20, 4, [255, 180, 60]);
-    fig(x + 90, y + h - 4, 22, [40, 90, 160]); fig(x + 112, y + h - 4, 22, [200, 60, 60]);
+    for (let i = 0; i < 8; i++) disc(x + (i * 41) % 200 + 4, y + 6 + (i * 11) % 18, 1, [255, 255, 255]);
+    // one low block, left
+    rect(x + 20, y + 32, x + 60, y + h, [60, 64, 90]); win(x + 20, y + 32, 40, 14, 3, 2, [250, 210, 90]);
+    // Al Faisaliah globe tower, the anchor
+    rect(x + 96, y + 26, x + 122, y + h, [70, 74, 100]); win(x + 96, y + 26, 26, 20, 2, 3, [250, 210, 90]);
+    disc(x + 109, y + 20, 12, [200, 200, 220]); disc(x + 109, y + 20, 8, [120, 130, 160]);
+    // interceptor: bright head + trail, below the chip
+    seg(x + 145, y + 30, x + 125, y + 12, 2.5, [255, 255, 255]);
+    disc(x + 145, y + 30, 8, [250, 120, 40]); disc(x + 145, y + 30, 5, [255, 200, 60]);
+    fig(x + 150, y + h - 4, 22, [40, 90, 160]);
   },
 ];
 
 // ---------- World map (0-100 x 0-50 space) ----------
 const CONTINENTS = [
-  [[3,7],[8,5],[14,5.5],[20,6],[26,5],[30,6.5],[33,9],[31,12],[28,14],[30,15.5],[29,16.5],[26,16],[24,19],[22,20.5],[19,20],[16,19],[12,20],[9,18],[6,15],[4,11]],
+  // North America — Hudson Bay notch, tapering Central America (east coast reaches NYC)
+  [[3,7],[8,5],[13,5],[18,6],[23,5.5],[26,5],[28,7],[26.5,9],[28,10],[30,8],[32,9],[31,12],[30,13.5],[29,15],[27,17],[25,18],[23,19],[21,20],[24,21],[26,22],[28,21.5],[25,19],[22,18],[18,17],[14,16],[10,15],[6,13],[3,10]],
   [[34,3],[40,2],[44,4],[42,7],[36,7],[34,5]], // Greenland
-  [[30,22],[34,22],[38,24],[40,27],[38,31],[36,35],[33,38],[31,40],[29,38],[28,34],[27,29],[28,25]],
-  [[45,17],[50,15.5],[56,15],[62,17],[64,20],[62,24],[60,28],[58,32],[56,34.5],[54,33],[52,29],[49,25],[47,21],[45,19]],
+  // South America — Brazil bulge east, sharp taper to Cape Horn
+  [[28,22],[33,21],[38,22],[40,25],[39,28],[37,31],[35,34],[33,37],[31,40],[30,37],[29,33],[28,29],[27,25],[27,23]],
+  // Africa — West bulge, Horn of Africa, taper to the Cape (west coast reaches Gambia)
+  [[45,17],[48,16.5],[52,16.2],[56,16.2],[60,16.4],[61,20],[62.5,22],[63.5,21],[62,24],[60,28],[58,32],[56,34.5],[54,33],[52,29],[50,25],[45.5,22],[45,20.5],[45,19]],
   [[60,29],[61.5,31],[60.5,33],[59.5,31]], // Madagascar
-  [[47,13],[48,10],[50,8],[53,6],[57,5.5],[61,6],[65,4],[72,3.5],[80,3.5],[88,4],[95,5],[99,7],[100,10],[97,13],[94,15],[90,17],[86,19],[82,21],[78,20],[74,19],[70,17],[66,16],[62,15],[58,15.5],[54,16],[50,15],[47,14]], // Eurasia
+  // Eurasia — Scandinavia, India, Malay and Arabia peninsulas (no longer a flat whale)
+  [[47,14],[47,11],[48,10],[52,7],[56,4],[60,4],[65,4.5],[72,5.5],[80,4.5],[88,4],[95,5],[99,7],[100,10],[97,13],[94,15],[90,17],[86,19],[82,21],[80,22],[78,20],[74,19],[72,21],[71,23],[68,20],[66,18],[65,20],[62,20],[60,17.5],[58,17],[56,14],[54,14],[50,13.5]],
   [[48.5,8],[49.5,8],[50,9.5],[49,10],[48.3,9]], // UK
   [[93,10],[95,12],[94,14],[92,12]], // Japan
-  [[82,30],[85,28.5],[89,28.5],[92,30],[92.5,33],[90,35],[87,35.5],[84,34],[82,32]], // Australia
+  // Australia — Cape York spike, Bight indent on the south coast (south edge reaches Melbourne)
+  [[81,31],[83,29],[86,28],[89,28],[91,29],[93,30],[93,32],[91,36],[88,36],[85,35.5],[82,33.5],[81,32]],
   [[84,21],[88,21.5],[92,22],[95,22.5],[93,23.5],[88,23],[84,22.5]], // SE Asia islands
 ];
 const PINS = [
