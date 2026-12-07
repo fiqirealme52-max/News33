@@ -277,9 +277,9 @@ function srcRow(x, y, w, src, btxt, bcol) {
 
 // ---------- Content (all verified 6 Dec 2026) ----------
 const LEADS = [
-  { n: 1, kick: 'GAMBIA · ELECTION', chip: '49.04% BARROW', chipBg: RED,
-    head: 'Barrow leads Gambia count', body: 'Barrow at 49.04% with 19% counted; Basse and Janjanbureh declare for him.',
-    why: 'A third term would mean 15 years of Barrow.', src: 'IEC · Star TV', badge: 'COUNTING', bcol: NAVY },
+  { n: 1, kick: 'GAMBIA · ELECTION', chip: '39.25% BARROW', chipBg: RED,
+    head: 'Barrow wins third term', body: 'IEC declares Barrow winner with 309,774 votes, 39.25%; Darboe 34.50%.',
+    why: 'A third term runs to 2032; Bensouda concedes.', src: 'IEC · Reuters', badge: 'DECLARED', bcol: NAVY },
   { n: 2, kick: 'LEBANON · PROTESTS', chip: '100 HURT', chipBg: RED,
     head: 'Lebanon protests enter day six', body: 'Hezbollah backers block Beirut roads; 100 security staff hurt since Tuesday.',
     why: 'Qassem vows protests \u201cwithout time limit\u201d.', src: 'Reuters · Al Jazeera', badge: 'DAY 6', bcol: RED },
@@ -315,30 +315,44 @@ const CARDS = [
   { n: 12, kick: 'QATAR · DIPLOMACY', chip: 'DAY TWO', chipBg: NAVY,
     head: 'Doha Forum enters day two', body: 'Yemen, Libya sessions; ministers meet to ease tensions.',
     src: 'Doha Forum', badge: 'DAY 2', bcol: NAVY },
-  { n: 13, kick: 'SAUDI ARABIA · YEMEN', chip: '2 DOWN', chipBg: GREEN,
-    head: 'Saudi downs 2 Houthi drones', body: 'Drones aimed at Riyadh intercepted; Sanaa launcher hit.',
-    src: 'Arab News · AFP', badge: 'INTERCEPTED', bcol: GREEN },
+  { n: 13, kick: 'SAUDI ARABIA · YEMEN', chip: 'TOWER HIT', chipBg: RED,
+    head: 'Drone hits Riyadh\'s Faisaliah tower', body: 'Al Faisaliah struck; coalition downs 2 drones; no injuries.',
+    src: 'Reuters · Arab News', badge: 'CONFIRMED', bcol: GREEN },
 ];
 const BRIEFS = [
   { n: 14, t: 'POPE', b: 'Angelus condemns Ukraine attacks, urges Gaza aid', s: 'Vatican' },
-  { n: 15, t: 'DELHI', b: 'AQI 273, very unhealthy', s: 'weather.com' },
+  { n: 15, t: 'DELHI', b: 'AQI 330, very poor; worst at DTU 429', s: 'CPCB' },
   { n: 16, t: 'SERIE A', b: 'Genoa 2-2 Torino; Lazio 2-2 Atalanta', s: 'Serie A' },
   { n: 17, t: 'HANUKKAH', b: '3rd candle lit today', s: '\u2014' },
-  { n: 18, t: 'GAZA', b: 'New floods hit displaced; Pope urges urgent aid', s: 'Reuters' },
-  { n: 19, t: 'LEH', b: 'Congress sweeps Leh council, 20 of 21 wards', s: 'Jagran' },
+  { n: 18, t: 'GAZA', b: 'Gaza tents flood for 3rd day; water 70cm deep', s: 'M. East Eye' },
+  { n: 19, t: 'LEH', b: 'Congress takes Leh council; BJP wins Zanskar', s: 'Kashmir InFocus' },
   { n: 20, t: 'NBA CUP', b: 'Celtics 117-103 Pistons; Grizzlies 102-88 Blazers', s: 'NBA' },
   { n: 21, t: 'ASHES', b: 'Starc stars; England 134-6, trail by 43', s: 'BBC' },
-  { n: 22, t: 'SOMALIA', b: 'Heavy fighting erupts in Baidoa', s: 'Reuters' },
-  { n: 23, t: 'IRAN', b: 'Women to get motorcycle licences', s: 'Reuters' },
+  { n: 22, t: 'SOMALIA', b: 'Baidoa clashes kill 1, wound 28; hospital hit', s: 'AP · Reuters' },
+  { n: 23, t: 'IRAN', b: 'Iran opens bike licences to women; from 22 Dec', s: 'Reuters' },
   { n: 24, t: 'RED SEA', b: 'Coastal states meet reportedly called off', s: 'Gulf Times' },
-  { n: 25, t: 'N. LONDON DERBY', b: 'Spurs host Arsenal in 200th derby', s: 'Premier League' },
-  { n: 26, t: 'F1', b: 'Hadjar ends 11-year pole-win streak', s: 'Formula 1' },
+  { n: 25, t: 'N. LONDON DERBY', b: 'Spurs 1-1 Arsenal; Kudus overhead, Gabriel reply', s: 'Premier League' },
+  { n: 26, t: 'F1', b: 'Hadjar, Antonelli form youngest F1 front row', s: 'Formula 1' },
+  { n: 27, t: 'SERIE A', b: 'Juventus 4-0 Udinese; Milan 1-0 Parma', s: 'Serie A' },
+  { n: 28, t: 'LA LIGA', b: 'Betis win 11-goal thriller at Atletico, 6-5', s: 'La Liga' },
+  { n: 29, t: 'BUNDESLIGA', b: 'Dortmund win Revierderby 1-0, go top', s: 'Bundesliga' },
+  { n: 30, t: 'NFL', b: 'Packers 33-20 Saints; Titans snap skid', s: 'NFL' },
+  { n: 31, t: 'U-17 WC', b: 'Mali reach U-17 QFs; beat Venezuela 2-0', s: 'FIFA' },
+  { n: 32, t: 'F1', b: 'Red Bull pip McLaren to P3 by 1 point', s: 'Formula 1' },
+  { n: 33, t: 'GOLF', b: 'McIlroy fades to 2-under, T34', s: 'PGA Tour' },
 ];
-const EXCLUDED = 'OneWeb 21 slips to 7 Dec \u00B7 Fort Hood execution \u00B7 Fujian tunnel fire \u00B7 F-16 off Hormuz \u00B7 WBBL final \u00B7 Women\u2019s WC qualifiers \u00B7 NROL-132 \u00B7 Trump 300% threat \u00B7 Kharkiv bus station \u00B7 Bitcoin <$42k \u00B7 Reagan Forum speeches \u00B7 U-17 QFs (7 Dec)';
+const EXCLUDED = 'OneWeb 21 (7 Dec) \u00B7 Fort Hood execution (5 Dec) \u00B7 Fujian tunnel fire (4 Dec) \u00B7 F-16 off Hormuz (4 Dec) \u00B7 WBBL final (5 Dec) \u00B7 Women\u2019s WC qualifiers (5 Dec) \u00B7 NROL-132 (5 Dec) \u00B7 Trump 300% threat (4 Dec) \u00B7 Kharkiv bus station (2 Dec) \u00B7 Bitcoin <$42k (5 Dec) \u00B7 Reagan Forum (4-5 Dec) \u00B7 U-17 QFs (7 Dec)';
 const NUMBERS = [
-  ['49.04%', 'Barrow share, Gambia'], ['100', 'security hurt, Lebanon'],
+  ['39.25%', 'Barrow share, Gambia'], ['100', 'security hurt, Lebanon'],
   ['50', 'Congress seats, Ladakh'], ['47\u00B0C', 'Maree peak, Australia'],
-  ['23', 'hours a day, US stocks'], ['1.672s', 'Verstappen margin, Abu Dhabi'],
+  ['23', 'hours a day, US stocks'], ['8', 'dead, Reko Diq siege'],
+];
+const TIMELINE = [
+  ['01:30', 'Baidoa fighting erupts'],
+  ['03:00', 'Ladakh count begins'],
+  ['13:00', 'Abu Dhabi GP lights out'],
+  ['14:00', 'PL derbies kick off'],
+  ['19:13', 'IEC declares Barrow winner'],
 ];
 
 // ---------- Scene helpers ----------
@@ -397,7 +411,7 @@ const SCENES = [
       rect(dx, gy - 20, dx + 20, gy, [150, 150, 150]);
       rect(dx + 2, gy - 20, dx + 18, gy - 14, [120, 120, 120]);
       disc(dx + 10, gy - 20, 7, [90, 90, 90]); disc(dx + 10, gy - 20, 4, [240, 240, 240]); }
-    barchart(x + 4, y + h - 30, w - 8, 30, [['BAR', 49.04, RED], ['DAR', 29.81, NAVY], ['BEN', 15.06, GREEN]]);
+    barchart(x + 4, y + h - 30, w - 8, 30, [['BAR', 39.25, RED], ['DAR', 34.50, NAVY], ['BEN', 13.24, GREEN]]);
   },
   // 2 Lebanon: Beirut street protest at dusk
   (x, y, w, h) => {
@@ -419,7 +433,7 @@ const SCENES = [
   // 3 Ladakh: steep Himalaya + seat chart (CONG 50, IND 23, BJP 20, NC 4 — 97 of 100 declared)
   (x, y, w, h) => {
     sky2(x, y, w, h, [150, 200, 235], 0);
-    const base = y + h - 54;
+    const base = y + h - 44;
     // two steep narrow peaks (read as mountains even at 18px tall)
     poly([[x, base], [x + 55, y + 2], [x + 110, base]], [120, 140, 170]);
     poly([[x + 90, base], [x + 210, y + 6], [x + w, base]], [140, 155, 185]);
@@ -427,7 +441,7 @@ const SCENES = [
     poly([[x + 210, y + 6], [x + 202, y + 13], [x + 218, y + 13]], [255, 255, 255]);
     disc(x + 20, y + 6, 5, [240, 210, 90]); // sun, clear sky above the left slope
     fig(x + 120, base, 12, [40, 90, 160]); fig(x + 262, base, 12, [200, 60, 60]);
-    seatChart(x + 4, y + h - 54, w - 8, 54, [['CONG', 50, [40, 90, 160]], ['IND', 23, [130, 130, 130]], ['BJP', 20, [230, 140, 40]], ['NC', 4, [30, 120, 70]]]);
+    seatChart(x + 4, y + h - 44, w - 8, 44, [['CONG', 50, [40, 90, 160]], ['IND', 23, [130, 130, 130]], ['BJP', 20, [230, 140, 40]], ['NC', 4, [30, 120, 70]]]);
   },
   // 4 Reko Diq: desert mine + helicopter (simplified — one building, one chopper, two guards)
   (x, y, w, h) => {
@@ -614,83 +628,97 @@ function drawMap(mx, my, mw, mh) {
     const t = String(p.n), w2 = textW(t, 9, F_SANSB);
     drawStr(t, dx2 - w2 / 2, dy2 + 3.2, 9, F_SANSB, RED); } }
 
+function drawTimeline(tx, ty, tw, th) {
+  rect(tx, ty, tx + tw, ty + 18, NAVY);
+  drawStr('THE DAY IN UTC', tx + 8, ty + 13, 11, F_SANSB, [255, 255, 255]);
+  drawStr('ALL TIMES UTC', tx + tw - 8 - textW('ALL TIMES UTC', 9, F_SANSB), ty + 13, 9, F_SANSB, [255, 220, 120]);
+  const rowH = (th - 18) / TIMELINE.length;
+  TIMELINE.forEach(([tm, ev], i) => {
+    const ry = ty + 18 + i * rowH;
+    if (i) hline(tx + 8, tx + tw - 8, ry, 0.5, LINE);
+    drawStr(tm, tx + 8, ry + rowH / 2 + 3.5, 10, F_SANSB, RED);
+    drawStr(ev, tx + 58, ry + rowH / 2 + 3.5, 10, F_SANSB, INK); });
+  rect(tx, ty, tx + tw, ty + 1, LINE); rect(tx, ty + th - 1, tx + tw, ty + th, LINE);
+  rect(tx, ty, tx + 1, ty + th, LINE); rect(tx + tw - 1, ty, tx + tw, ty + th, LINE); }
+
 // ---------- Card layouts ----------
 function leadCard(x, y, w, L) {
-  const sh = 72;
-  rect(x, y, x + w, y + 222, [255, 255, 255]);
-  rect(x, y, x + w, y + 222, LINE); // border (drawn as outline via 4 thin rects below)
-  rect(x, y, x + w, y + 1, LINE); rect(x, y + 221, x + w, y + 222, LINE);
-  rect(x, y, x + 1, y + 222, LINE); rect(x + w - 1, y, x + w, y + 222, LINE);
+  const sh = 60;
+  rect(x, y, x + w, y + 204, [255, 255, 255]);
+  rect(x, y, x + w, y + 204, LINE); // border (drawn as outline via 4 thin rects below)
+  rect(x, y, x + w, y + 1, LINE); rect(x, y + 203, x + w, y + 204, LINE);
+  rect(x, y, x + 1, y + 204, LINE); rect(x + w - 1, y, x + w, y + 204, LINE);
   SCENES[L.n - 1](x + 1, y + 1, w - 2, sh);
   numDisc(x + 15, y + 15, L.n);
   chip(x + w - 2, y + 2, L.chip, L.chipBg);
-  kicker(x + 10, y + 86, L.kick);
-  headline(x + 10, y + 111, w - 20, L.head, 24);
-  body(x + 10, y + 155, w - 20, L.body, 12, true);
-  whyLine(x + 10, y + 186, w - 20, L.why);
-  srcRow(x + 10, y + 214, w - 20, L.src, L.badge, L.bcol); }
+  kicker(x + 10, y + 74, L.kick);
+  headline(x + 10, y + 96, w - 20, L.head, 22);
+  body(x + 10, y + 142, w - 20, L.body, 12, true);
+  whyLine(x + 10, y + 170, w - 20, L.why);
+  srcRow(x + 10, y + 194, w - 20, L.src, L.badge, L.bcol); }
 function medCard(x, y, w, C) {
-  const sh = 50;
-  rect(x, y, x + w, y + 149, [255, 255, 255]);
-  rect(x, y, x + w, y + 1, LINE); rect(x, y + 148, x + w, y + 149, LINE);
-  rect(x, y, x + 1, y + 149, LINE); rect(x + w - 1, y, x + w, y + 149, LINE);
+  const sh = 44;
+  rect(x, y, x + w, y + 140, [255, 255, 255]);
+  rect(x, y, x + w, y + 1, LINE); rect(x, y + 139, x + w, y + 140, LINE);
+  rect(x, y, x + 1, y + 140, LINE); rect(x + w - 1, y, x + w, y + 140, LINE);
   SCENES[C.n - 1](x + 1, y + 1, w - 2, sh);
   numDisc(x + 13, y + 13, C.n);
   chip(x + w - 2, y + 2, C.chip, C.chipBg);
-  kicker(x + 8, y + 63, C.kick);
-  headline(x + 8, y + 81, w - 16, C.head, 14.5);
-  body(x + 8, y + 113, w - 16, C.body, 10, false);
-  srcRow(x + 8, y + 141, w - 16, C.src, C.badge, C.bcol); }
+  kicker(x + 8, y + 59, C.kick);
+  headline(x + 8, y + 76, w - 16, C.head, 14.5);
+  body(x + 8, y + 107, w - 16, C.body, 10, false);
+  srcRow(x + 8, y + 133, w - 16, C.src, C.badge, C.bcol); }
 function brief(x, y, w, b) {
   const pre = b.n + '. ' + b.t;
   drawStr(pre, x, y, 10, F_SANSB, RED);
   const sw = textW('(' + b.s + ')', 9, F_SANSB);
   drawStr('(' + b.s + ')', x + w - sw, y, 9, F_SANSB, GRAY);
   const lines = wrap(b.b, w, 9.5, F_SANSB).slice(0, 2);
-  lines.forEach((ln, i) => drawStr(ln, x, y + 12 + i * 11.5, 9.5, F_SANSB, INK));
-  return 12 + lines.length * 11.5 + 5; }
+  lines.forEach((ln, i) => drawStr(ln, x, y + 12 + i * 11, 9.5, F_SANSB, INK));
+  return 12 + lines.length * 11 + 3; }
 
 // ---------- Page assembly ----------
 function build() {
   // top strip
   rect(0, 0, W, 18, NAVY);
   drawStr('THE WORLD IN ONE DAY', 14, 13.5, 11, F_SANSB, [255, 255, 255]);
-  const rs = '26 SOURCED STORIES \u00B7 13 DRAWN SCENES \u00B7 13 IN BRIEF \u00B7 ALL TIMES UTC';
+  const rs = '33 SOURCED STORIES \u00B7 13 DRAWN SCENES \u00B7 20 IN BRIEF \u00B7 ALL TIMES UTC';
   drawStr(rs, W - 14 - textW(rs, 11, F_SANSB), 13.5, 11, F_SANSB, [255, 220, 120]);
   // masthead
-  drawStr('Sunday 6 December 2026', 14, 90, 68, F_SERIF, NAVY);
-  const sub = 'Barrow leads the Gambia count \u00B7 Lebanon protests enter day six \u00B7 Congress sweeps Ladakh';
-  drawStr(sub, 14, 110, 14, F_SERIFI, RED);
-  hline(14, W - 14, 120, 1.5, RED);
+  drawStr('Sunday 6 December 2026', 14, 84, 62, F_SERIF, NAVY);
+  const sub = 'Barrow wins Gambia third term \u00B7 Lebanon protests enter day six \u00B7 Congress sweeps Ladakh';
+  drawStr(sub, 14, 104, 14, F_SERIFI, RED);
+  hline(14, W - 14, 114, 1.5, RED);
   // numbers strip
   const cw = (W - 28) / 6;
   NUMBERS.forEach(([num, lab], i) => {
     const cx = 14 + i * cw;
-    if (i) vline(cx, 126, 160, 1, LINE);
-    drawStr(num, cx + 10, 144, 22, F_SERIF, NAVY);
-    drawStr(lab, cx + 10, 159, 9, F_SANSB, GRAY); });
-  hline(14, W - 14, 166, 1, LINE);
+    if (i) vline(cx, 120, 154, 1, LINE);
+    drawStr(num, cx + 10, 138, 22, F_SERIF, NAVY);
+    drawStr(lab, cx + 10, 153, 9, F_SANSB, GRAY); });
+  hline(14, W - 14, 160, 1, LINE);
   // leads
   const lw = 326, lg = 9;
-  LEADS.forEach((L, i) => leadCard(14 + i * (lw + lg), 172, lw, L));
+  LEADS.forEach((L, i) => leadCard(14 + i * (lw + lg), 166, lw, L));
   // medium rows
   const mw = 194, mg = 7.5;
   CARDS.forEach((C, i) => {
     const row = Math.floor(i / 5), col = i % 5;
-    medCard(14 + col * (mw + mg), 400 + row * 155, mw, C); });
+    medCard(14 + col * (mw + mg), 376 + row * 146, mw, C); });
   // map + also on header band
-  rect(14, 710, W - 14, 728, NAVY);
-  drawStr('THE DAY ON THE MAP', 22, 723, 12, F_SANSB, [255, 255, 255]);
-  drawStr('PINS 1\u201313', 220, 723, 10, F_SANSB, [255, 220, 120]);
-  drawStr('ALSO ON SUNDAY 6 DECEMBER', 486, 723, 12, F_SANSB, [255, 255, 255]);
-  drawStr('13 MORE STORIES \u00B7 ALL SOURCED', W - 22 - textW('13 MORE STORIES \u00B7 ALL SOURCED', 10, F_SANSB), 723, 10, F_SANSB, [255, 220, 120]);
-  // map
-  drawMap(14, 734, 456, 222);
-  // also on, two columns
+  rect(14, 668, W - 14, 686, NAVY);
+  drawStr('THE DAY ON THE MAP', 22, 681, 12, F_SANSB, [255, 255, 255]);
+  drawStr('PINS 1\u201313', 220, 681, 10, F_SANSB, [255, 220, 120]);
+  drawStr('ALSO ON SUNDAY 6 DECEMBER', 486, 681, 12, F_SANSB, [255, 255, 255]);
+  drawStr('20 MORE STORIES \u00B7 ALL SOURCED', W - 22 - textW('20 MORE STORIES \u00B7 ALL SOURCED', 10, F_SANSB), 681, 10, F_SANSB, [255, 220, 120]);
+  // map + timeline
+  drawMap(14, 692, 456, 168);
+  drawTimeline(14, 866, 456, 90);
+  // also on, two columns (10 + 10)
   const bw = 258, bx0 = 480, bx1 = 752;
-  let y0 = 734, y1 = 734;
+  let y0 = 692, y1 = 692;
   BRIEFS.forEach((b, i) => {
-    if (i < 7) { y0 += brief(bx0, y0, bw, b); } else { y1 += brief(bx1, y1, bw, b); } });
+    if (i < 10) { y0 += brief(bx0, y0, bw, b); } else { y1 += brief(bx1, y1, bw, b); } });
   // excluded
   const ey = 962;
   rect(14, ey, W - 14, ey + 40, [255, 255, 255]);
@@ -700,7 +728,7 @@ function build() {
   const ex = wrap(EXCLUDED, W - 28 - 16, 10, F_SANSB).slice(0, 2);
   ex.forEach((ln, i) => drawStr(ln, 22, ey + 25 + i * 11, 10, F_SANSB, INK));
   // footer
-  drawStr('All 26 stories: Sunday 6 December 2026.', 14, 1016, 11, F_SANSB, INK);
+  drawStr('All 33 stories: Sunday 6 December 2026.', 14, 1016, 11, F_SANSB, INK);
   const lg2 = 'CONFIRMED 2+ outlets \u00B7 OFFICIAL agency \u00B7 REPORTED tally \u00B7 CLAIM unverified';
   drawStr(lg2, W - 14 - textW(lg2, 10, F_SANSB), 1016, 10, F_SANSB, GRAY);
 }
@@ -726,4 +754,4 @@ try { fs.mkdirSync(path.join(DIR, 'out'), { recursive: true });
 import('node:crypto').then(({ createHash }) => {
   const h = createHash('sha256').update(png).digest('hex');
   console.log(`wrote entry.png ${png.length} bytes sha256 ${h}`);
-  console.log('stories: 3 leads + 10 cards + 13 briefs = 26'); });
+  console.log('stories: 3 leads + 10 cards + 20 briefs = 33'); });
